@@ -1,13 +1,13 @@
 # go-dms
 A small library for converting Decimal Degrees to Degrees, Minutes, Seconds coordinates
 
-Efficiently converting coordinates between DD and DMS
+[NewDMS](dms/dms.go) accepts decimal latitude and longitude and returns a DMS coordinate or a validation error.
 
 ## Installation
 
 `go get -u github.com/KingAkeem/go-dms/dms`
 
-**test.go:**
+In a separate Go module, save the following example as `test.go`.
 ```go
 package main
 
@@ -37,6 +37,8 @@ func main() {
     2°13'8.148000" N 1°12'50.058000" E
     Function took 0.000049 seconds.
 ```
+
+The location of `go_js_wasm_exec` depends on the Go release. If it is absent from `misc/wasm`, check `lib/wasm` under GOROOT.
 
 **>> GOOS=js GOARCH=wasm go run -exec="$(go env GOROOT)/misc/wasm/go_js_wasm_exec" .** (Compiling as WebAssembly module for Node, run command in the same directory as `test.go`)
 
@@ -102,8 +104,3 @@ console.log('Function took ' + seconds + ' seconds.');
 DMS Coordinates: 2° 13′ 8.14800″ N 1° 12′ 50.05800″ E
 Function took 0.002745904 seconds.
 ```
-
-
-
-
-
